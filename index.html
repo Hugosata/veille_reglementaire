@@ -298,7 +298,7 @@ footer{color:var(--muted2);font-size:12.5px;margin-top:34px;max-width:900px;line
       </div>
       <p class="intro">Référentiel des textes en vigueur applicables à la SATA, issu de la veille réglementaire de <b>Yannick Vigneron Management</b> (mise à jour au moins deux fois par an), publié avec son accord. Les nouveautés de la semaine sont dans « Priorités ».</p>
       <div class="chips" id="r-theme" role="group" aria-label="Thème"></div>
-      <div class="selects"><select id="r-n1" aria-label="Sujet"><option value="">Tous les sujets</option></select></div>
+      <div class="selects"><select id="r-n1" aria-label="Sujet"><option value="">Tous les sujets</option></select><select id="r-sort" aria-label="Trier"></select></div>
       <p class="count" id="r-count"></p>
       <div class="rlist" id="r-list"></div>
     </section>
@@ -529,14 +529,32 @@ function renderEch(){
 
 /* ---------- textes applicables ---------- */
 var RTHEME=["Qualité","Sécurité","Environnement","Sécurité + Environnement"];
+var MOISN={"janv":1,"jan":1,"févr":2,"fev":2,"fév":2,"mars":3,"mar":3,"avr":4,"mai":5,"juin":6,"juil":7,"août":8,"aout":8,"sept":9,"sep":9,"oct":10,"nov":11,"déc":12,"dec":12};
+function vdate(r){
+  if(r._vd!==undefined)return r._vd;
+  var v=String(r.version||"").trim(), m, y, out=null, cy=new Date().getFullYear()%100;
+  function yy(n){n=+n;return n<100?(n<=cy+1?2000+n:1900+n):n;}
+  if((m=/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(v)))out=new Date(yy(m[3]),m[2]-1,+m[1]);
+  else if((m=/^(\d{1,2})\/(\d{4})$/.exec(v)))out=new Date(+m[2],m[1]-1,1);
+  else if((m=/^([a-zéû]+)\.?\s+(\d{4})$/i.exec(v))&&MOISN[m[1].toLowerCase()])out=new Date(+m[2],MOISN[m[1].toLowerCase()]-1,1);
+  else if((m=/^(\d{4})$/.exec(v)))out=new Date(+m[1],0,1);
+  r._vd=out; return out;
+}
+function vlabel(r){var x=vdate(r);if(!x)return r.version&&/\d/.test(r.version)?"version "+r.version:"";var v=String(r.version);
+  return "version du "+(/^\d{1,2}\/\d{4}$|^\d{4}$|^[a-z]/i.test(v.trim())?x.toLocaleDateString("fr-FR",/^\d{4}$/.test(v.trim())?{year:"numeric"}:{month:"long",year:"numeric"}):x.toLocaleDateString("fr-FR"));}
+var RSORT={recent:"Plus récents d'abord",ancien:"Plus anciens d'abord",ajout:"Ajoutés ou modifiés récemment dans la liste",az:"Ordre alphabétique"};
 function renderRef(){
   var rs=DATA.referentiel||[], q=ST.qR.toLowerCase();
   var rows=rs.filter(function(r){if(ST.theme&&r.theme!==ST.theme)return false;if(ST.n1&&r.n1!==ST.n1)return false;return match(q,[r.intitule,r.reference,r.resume,r.n1,r.n2,r.type]);});
+  var srt=ST.rsort||"recent";
+  rows.sort(srt==="az"?function(a,b){return String(a.intitule||"").localeCompare(String(b.intitule||""),"fr");}
+    :srt==="ajout"?function(a,b){return (d(b.ajout)||0)-(d(a.ajout)||0)||(vdate(b)||0)-(vdate(a)||0);}
+    :function(a,b){var x=vdate(a),y=vdate(b);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return srt==="ancien"?x-y:y-x;});
   $("r-count").textContent=plural(rows.length,"texte")+(rows.length!==rs.length?" sur "+rs.length:"");
   var shown=rows.slice(0,ST.refLimit);
   $("r-list").innerHTML=(shown.length?shown.map(function(r){
     var recent=r.ajout&&daysTo(r.ajout)!==null&&daysTo(r.ajout)>-365;
-    return '<details class="ref" id="'+esc(String(r.ref).replace(/\s+/g,"-"))+'"><summary><span class="rt">'+esc(r.intitule||"(sans titre)")+'</span><span class="rr"><b>'+esc(r.reference||"")+'</b>'+(r.version?"version "+esc(r.version):"")+'</span>'+
+    return '<details class="ref" id="'+esc(String(r.ref).replace(/\s+/g,"-"))+'"><summary><span class="rt">'+esc(r.intitule||"(sans titre)")+'</span><span class="rr"><b>'+esc(r.reference||"")+'</b>'+esc(vlabel(r))+'</span>'+
       '<span class="meta"><span class="pl or">'+esc(r.theme)+'</span>'+(r.n1?'<span class="pl">'+esc(r.n1)+'</span>':'')+(r.n2?'<span class="pl">'+esc(r.n2)+'</span>':'')+(r.type?'<span class="pl">'+esc(r.type)+'</span>':'')+(recent?'<span class="pl green">Ajouté ou modifié récemment</span>':'')+'</span></summary>'+
       '<div class="rb">'+(r.resume?'<p>'+esc(r.resume)+'</p>':'')+'<span class="muted">Résumé Yannick Vigneron Management, informatif : seul le texte officiel fait foi.'+(r.ajout?' · Ajouté ou modifié le '+fr(r.ajout):'')+'</span></div></details>';
   }).join(""):'<p class="empty">Aucun texte ne correspond.</p>')+
@@ -545,6 +563,8 @@ function renderRef(){
     return '<button type="button" class="chip" data-th="'+esc(t)+'" aria-pressed="'+(ST.theme===t)+'">'+(t||"Tous")+'</button>';}).join("");
 }
 $("q-r").addEventListener("input",function(){ST.qR=this.value.trim();ST.refLimit=40;renderRef();});
+$("r-sort").innerHTML=Object.keys(RSORT).map(function(k){return '<option value="'+k+'">Tri : '+RSORT[k]+'</option>';}).join("");
+$("r-sort").addEventListener("change",function(){ST.rsort=this.value;ST.refLimit=40;renderRef();});
 $("r-n1").addEventListener("change",function(){ST.n1=this.value;ST.refLimit=40;renderRef();});
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-th]"); if(t){ST.theme=t.getAttribute("data-th");ST.refLimit=40;renderRef();return;}
