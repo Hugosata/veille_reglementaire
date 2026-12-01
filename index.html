@@ -2,403 +2,650 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1520">
 <title>Veille réglementaire QSE/RSE – SATA</title>
 <meta name="description" content="Veille réglementaire QSE/RSE des domaines skiables SATA, mise à jour chaque lundi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 12 10l5 8 4-5 9 15z' fill='%230b3a5b'/%3E%3Cpath d='M12 10l3 5-3-1-2 2z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F28C28'/%3E%3Cpath d='M5 25 13 11l5 8 4-5 6 11z' fill='%2310222F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#10222f; --muted:#5b6b78; --line:#dfe5ea; --bg:#f4f6f8; --card:#fff;
-  --brand:#0b3a5b; --brand2:#1c6ea4; --ice:#e8f2f9;
-  --red:#c0392b; --red-bg:#fdecea; --orange:#c76a00; --orange-bg:#fff3e0;
-  --green:#2e7d4f; --green-bg:#e8f5ec; --yellow-bg:#fff8db; --yellow:#8a6d00;
-  --gray-bg:#eef1f4; --blue-bg:#e6f0fa;
-  --radius:12px;
+  --bg:#0E1B26; --side:#0A1520; --panel:#132433; --card:#1B3043; --card2:#21394E; --line:#1E3243; --line2:#2C4356;
+  --ink:#EAF1F6; --soft:#C9D6E0; --muted:#9FB3C2; --muted2:#8197A8;
+  --or:#F28C28; --or2:#F5A15B; --red:#F05D5E; --blue:#6FB3E0; --blue2:#8CC4EA; --green:#5BC08A;
+  --paper:#FFFFFF; --pink:#10222F; --pmuted:#5B6B78;
+  --r:14px; --side-w:256px;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--brand2)}
-header.top{background:linear-gradient(160deg,#0b3a5b 0%,#14557f 60%,#1c6ea4 100%);color:#fff;position:relative;overflow:hidden}
-header.top svg.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.hero{padding-top:34px;padding-bottom:84px}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 6px}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 10px;font-weight:750}
-.updated{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
-.updated .dot{width:8px;height:8px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 3px rgba(126,226,168,.25)}
-.sub{opacity:.85;margin:12px 0 0;max-width:720px;font-size:14px}
-main{margin-top:-56px;position:relative;padding-bottom:48px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 1px 2px rgba(16,34,47,.06),0 6px 20px rgba(16,34,47,.06)}
-.kpi b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--muted);font-size:13px}
-.kpi.alert b{color:var(--red)}
-.kpi.warn b{color:var(--orange)}
-section{margin-top:26px}
-h2{font-size:18px;margin:0 0 12px;display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
-h2 small{font-weight:500;color:var(--muted);font-size:13px}
-.panel{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(16,34,47,.05)}
-/* échéances */
-.dl{list-style:none;margin:0;padding:0}
-.dl li{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
-.dl li:last-child{border-bottom:0}
-.dl .when{font-weight:700;font-variant-numeric:tabular-nums}
-.dl .when small{display:block;font-weight:500;color:var(--muted);font-size:12px}
-.dl .what{min-width:0}
-.dl .what a{color:inherit;text-decoration:none}
-.dl .what a:hover{text-decoration:underline}
-.dl .what div{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.late .when{color:var(--red)}
-.soon .when{color:var(--orange)}
-/* filtres */
-.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin-bottom:12px}
-.filters input,.filters select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:inherit}
-.filters input:focus,.filters select:focus{outline:2px solid var(--brand2);outline-offset:-1px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted);font-size:13px;flex-wrap:wrap}
-.bar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
-.bar button:hover{border-color:var(--brand2)}
-/* cartes */
-.list{display:grid;gap:10px}
-details.t{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,34,47,.05);border-left:4px solid var(--line)}
-details.t.c-el{border-left-color:var(--red)}
-details.t.c-mo{border-left-color:#f0a030}
-details.t.c-fa{border-left-color:#7cbf95}
-details.t summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
-details.t summary::-webkit-details-marker{display:none}
-.title{font-weight:650;line-height:1.35}
-.meta{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--gray-bg);color:#3a4a56;white-space:nowrap}
-.p-app{background:var(--green-bg);color:var(--green)}
-.p-ana{background:var(--yellow-bg);color:var(--yellow)}
-.p-info{background:var(--blue-bg);color:var(--brand2)}
-.p-el{background:var(--red-bg);color:var(--red)}
-.p-mo{background:var(--orange-bg);color:var(--orange)}
-.p-fa{background:var(--green-bg);color:var(--green)}
-.p-dom{background:var(--ice);color:var(--brand)}
-.right{text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
-.right b{display:block;color:var(--ink);font-size:14px}
-.body{padding:0 16px 16px;display:grid;gap:12px}
-.body h4{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.body p{margin:0}
-.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--bg);border-radius:10px;padding:12px}
-.action{background:#f2f8f4;border-radius:10px;padding:12px;border:1px solid #d7ecdf}
-.empty{padding:28px;text-align:center;color:var(--muted)}
-/* journal */
-table.j{width:100%;border-collapse:collapse;font-size:14px}
-table.j th,table.j td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-table.j th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-table.j td.n,table.j th.n{text-align:right;font-variant-numeric:tabular-nums}
-footer{color:var(--muted);font-size:13px;padding:10px 0 40px}
-footer p{margin:6px 0}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:22px 0 0;padding:8px 0;background:var(--bg);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
-.tabs button:hover{border-color:var(--brand2)}
-.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--gray-bg);color:var(--ink);font-size:12px;line-height:20px;text-align:center}
-.tabs button[aria-selected="true"] .n{background:rgba(255,255,255,.2);color:#fff}
-section.tab{margin-top:14px}
-section.tab[hidden]{display:none}
-.note{margin:-4px 0 14px;color:var(--muted);font-size:13px;max-width:860px}
-.filters.f3{grid-template-columns:2fr 1fr 1.4fr}
-details.r{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,34,47,.05);border-left:4px solid #b9a6e0}
-details.r summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
-details.r summary::-webkit-details-marker{display:none}
-details.r .body p{white-space:pre-line}
-.p-new{background:#fff3cd;color:#8a6d00}
-.muted{color:var(--muted);font-size:12px;margin-top:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--or2)} a:hover{color:#FFC48F}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- structure ---------- */
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;width:var(--side-w);flex:0 0 var(--side-w);background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--or);display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.brand b{display:block;font-family:var(--display);font-size:17px;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button,.doms button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--soft);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.nav button:hover,.doms button:hover{background:#13263A}
+.nav button[aria-current="page"]{background:var(--or);color:#10222F;font-weight:700}
+.nav .c{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav .c.hot{color:var(--or2)}
+.nav button[aria-current="page"] .c{color:#10222F}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);padding:0 12px 6px;display:block}
+.doms button{padding:7px 12px}
+.doms button .c{color:var(--muted2);font-size:12px}
+.doms button[aria-pressed="true"]{background:#1B3043;color:var(--ink);box-shadow:inset 3px 0 0 var(--or)}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:12px;border-radius:12px;background:#0F1F2D;line-height:1.5}
+.side-foot b{color:var(--ink)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(91,192,138,.2);margin-right:6px;vertical-align:1px}
+
+main{flex:1;min-width:0;padding:26px 32px 40px}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+h1{margin:0;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.15}
+.intro{color:var(--muted);font-size:14px;margin:4px 0 18px;max-width:880px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;background:#172A3A;border:1px solid transparent;border-radius:12px;padding:0 12px;width:260px;max-width:100%}
+.search:focus-within{border-color:var(--or2)}
+.search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;width:100%;padding:10px 0}
+.search input::placeholder{color:var(--muted)}
+.week{display:flex;align-items:center;background:#172A3A;border-radius:12px;padding:3px}
+.week button{width:40px;height:36px;border:0;background:transparent;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.week button:hover{background:#21394E}
+.week span{font-size:14px;font-weight:600;padding:0 6px;min-width:150px;text-align:center}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--soft);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--or);border-color:var(--or);color:#10222F;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.activef{display:none;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.activef.on{display:flex}
+.activef button{border:0;background:#1B3043;color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer;font-size:13px}
+
+section.view[hidden]{display:none}
+
+/* ---------- cartes ---------- */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.col{background:var(--panel);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col-h{display:flex;align-items:center;gap:8px;padding:4px 4px 2px}
+.col-h h2{margin:0;font-size:15px}
+.col-h .n{margin-left:auto;background:var(--line2);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.col-h small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.d-red{background:var(--red)} .d-or{background:var(--or2)} .d-blue{background:var(--blue)} .d-green{background:var(--green)}
+.card{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--paper);color:var(--pink);border-radius:12px;padding:13px 14px;box-shadow:0 1px 0 rgba(0,0,0,.2);transition:transform .12s}
+.card:hover{transform:translateY(-1px)}
+.card.dark{background:var(--card);color:var(--ink);box-shadow:none}
+.card .k{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.card .t{display:block;font-weight:650;font-size:14.5px;line-height:1.35}
+.card .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--pmuted);margin-top:5px}
+.card.dark .s{color:var(--muted)}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.k-red{color:#B42318} .k-or{color:#B54708} .k-blue{color:var(--blue2)} .k-green{color:#1F7A4D}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#EEF2F5;color:#3A4A56;white-space:nowrap}
+.card.dark .tag{background:#2A4359;color:var(--soft)}
+.tag.ok{background:#E3F4EA;color:#1F7A4D}
+.tag.el{background:#FDECEA;color:#B42318}
+.more{border:1px dashed var(--line2);background:transparent;color:var(--muted);border-radius:12px;padding:9px;cursor:pointer;font-size:13px}
+.more:hover{color:var(--ink);border-color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px 8px}
+
+/* ---------- plan d'action ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border-radius:14px;padding:14px 16px;border:1px solid transparent;text-align:left;cursor:pointer}
+.stat:hover{border-color:var(--line2)}
+.stat[aria-pressed="true"]{border-color:var(--or)}
+.stat b{display:block;font-family:var(--display);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.red b{color:var(--red)} .stat.or b{color:var(--or2)} .stat.green b{color:var(--green)}
+.progress{background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress .bar{flex:1 1 260px;height:10px;border-radius:999px;background:#0A1520;overflow:hidden;display:flex}
+.progress .bar i{display:block;height:100%}
+.progress .legend{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.progress .legend span{display:inline-flex;align-items:center;gap:6px}
+.acard{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.cal{border-radius:10px;overflow:hidden;text-align:center;background:#F3F5F7;font-variant-numeric:tabular-nums;line-height:1.1}
+.cal i{display:block;font-style:normal;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#0B3A5B;padding:3px 0}
+.cal b{display:block;font-size:19px;padding:4px 0 1px;color:var(--pink)}
+.cal small{display:block;font-size:10px;color:var(--pmuted);padding-bottom:4px}
+.cal.late i{background:#B42318} .cal.soon i{background:#C76A00}
+.cal.none i{background:#8197A8} .cal.none b{font-size:13px;padding:8px 0 6px}
+.card.dark .cal{background:#2A4359} .card.dark .cal b{color:var(--ink)} .card.dark .cal small{color:var(--muted)}
+
+/* ---------- listes / tableaux ---------- */
+.panel{background:var(--panel);border-radius:16px;padding:6px 16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl button{display:grid;grid-template-columns:110px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:12px 2px;cursor:pointer;color:var(--ink)}
+.tl button:hover .w-t{text-decoration:underline}
+.w-d{font-weight:700;font-variant-numeric:tabular-nums}
+.w-d small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.late .w-d{color:var(--red)} .soon .w-d{color:var(--or2)}
+.w-t{display:block;font-weight:600}
+.w-s{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#21394E;color:var(--soft);white-space:nowrap}
+.pl.or{background:rgba(242,140,40,.16);color:var(--or2)} .pl.red{background:rgba(240,93,94,.16);color:#FF8A8B} .pl.green{background:rgba(91,192,138,.16);color:#7FD3A5} .pl.blue{background:rgba(111,179,224,.16);color:var(--blue2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;color:var(--muted2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:12.5px}
 .nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
-.late-t{color:var(--red);font-weight:700}
-p.ok{margin:0;font-size:13px;color:var(--green);font-weight:600}
-p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
-.err{background:var(--red-bg);color:var(--red);padding:14px;border-radius:10px}
-@media (max-width:860px){
-  .filters.f3{grid-template-columns:1fr}
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .filters{grid-template-columns:1fr 1fr}
-  .filters .q{grid-column:1/-1}
-  .grid2{grid-template-columns:1fr}
-  details.t summary{grid-template-columns:1fr}
-  .right{text-align:left}
-  .dl li{grid-template-columns:96px 1fr}
-  .dl li .pill{display:none}
-  table.j .hide-m{display:none}
+.rlist{display:flex;flex-direction:column;gap:8px}
+details.ref{background:var(--panel);border-radius:12px;border-left:3px solid #8E7CC3}
+details.ref summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref .rt{font-weight:600;line-height:1.4}
+details.ref .rr{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}
+details.ref .rr b{display:block;color:var(--soft);font-size:13px}
+details.ref .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+details.ref .rb{padding:0 16px 16px;color:var(--soft);font-size:14px;line-height:1.65}
+details.ref .rb p{margin:0 0 8px;white-space:pre-line;max-width:900px}
+.selects{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+select{background:#172A3A;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;max-width:100%}
+.count{color:var(--muted);font-size:13px;margin:0 0 10px}
+
+/* ---------- fiche détail ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,12,18,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .15s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#F7F9FB;color:var(--pink);z-index:50;transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.35)}
+.sheet.on{transform:none}
+.sheet-h{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;background:#fff;border-bottom:1px solid #E3E8ED}
+.sheet-h h2{margin:4px 0 0;font-family:var(--display);font-size:20px;line-height:1.25}
+.sheet-h .id{font-size:12px;color:var(--pmuted);font-weight:600}
+.x{margin-left:auto;flex:0 0 40px;width:40px;height:40px;border-radius:10px;border:1px solid #DFE5EA;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--pink)}
+.sheet-b{overflow-y:auto;padding:18px 20px 30px;display:flex;flex-direction:column;gap:16px}
+.sheet h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--pmuted)}
+.sheet p{margin:0;line-height:1.6}
+.sheet .tags{display:flex;flex-wrap:wrap;gap:6px}
+.actbox{background:#0E1B26;color:#EAF1F6;border-radius:14px;padding:16px;border-left:4px solid var(--or)}
+.actbox h3{color:var(--or2)}
+.actbox .due{margin-top:10px;font-size:13px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#fff;border:1px solid #E3E8ED;border-radius:12px;padding:14px}
+.ok-l{color:#1F7A4D;font-weight:600;font-size:13px}
+.wait-l{color:var(--pmuted);font-style:italic;font-size:13px}
+.src{display:inline-flex;align-items:center;gap:6px;background:#0B3A5B;color:#fff;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;align-self:flex-start}
+.src:hover{background:#1C6EA4;color:#fff}
+
+footer{color:var(--muted2);font-size:12.5px;margin-top:34px;max-width:900px;line-height:1.6}
+.err{background:rgba(240,93,94,.15);color:#FF9A9B;padding:14px;border-radius:12px}
+
+/* ---------- mobile ---------- */
+.topbar{display:none}
+.tabsm{display:none}
+@media (max-width:900px){
+  .app{display:block}
+  .side{position:fixed;left:0;top:0;bottom:0;height:auto;z-index:60;transform:translateX(-100%);transition:transform .2s;width:min(300px,86vw);box-shadow:20px 0 40px rgba(0,0,0,.4)}
+  .side.on{transform:none}
+  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:var(--side);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+  .topbar .burger{width:44px;height:44px;border:0;border-radius:10px;background:#172A3A;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .topbar b{font-family:var(--display);font-size:16px;display:block;line-height:1.2}
+  .topbar small{font-size:11.5px;color:var(--muted);display:block}
+  .tabsm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px;background:var(--bg);position:sticky;top:64px;z-index:20;border-bottom:1px solid var(--line)}
+  .tabsm::-webkit-scrollbar{display:none}
+  .tabsm button{flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:var(--soft);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+  .tabsm button[aria-current="page"]{background:var(--or);border-color:var(--or);color:#10222F;font-weight:700}
+  main{padding:16px 14px 30px}
+  .head{display:block}
+  .tools{margin-top:12px}
+  .search{width:100%}
+  .week{width:100%;justify-content:space-between}
+  .cols{grid-template-columns:1fr}
+  .cols.switch .col{display:none}
+  .cols.switch .col.cur{display:flex}
+  .colsw{display:grid!important}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl button{grid-template-columns:86px 1fr}
+  .tl .pl{display:none}
+  .hide-m{display:none}
+  details.ref summary{grid-template-columns:1fr}
+  details.ref .rr{text-align:left}
+  .facts{grid-template-columns:1fr}
+  .sheet{top:auto;height:92vh;width:100%;border-radius:18px 18px 0 0;transform:translateY(100%)}
+  .sheet.on{transform:none}
 }
+.colsw{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.colsw button{border:0;border-radius:12px;background:var(--panel);padding:10px 8px;cursor:pointer;text-align:center;color:var(--soft)}
+.colsw button b{display:block;font-family:var(--display);font-size:22px;line-height:1.1;color:var(--ink)}
+.colsw button span{font-size:12px}
+.colsw button[aria-pressed="true"]{background:var(--or);color:#10222F}
+.colsw button[aria-pressed="true"] b{color:#10222F}
 @media print{
-  .tabs{display:none} section.tab[hidden]{display:block !important}
-  header.top{background:none;color:var(--ink)} header.top svg.ridge,.filters,.bar button,.updated .dot{display:none}
-  main{margin-top:0} body{background:#fff} details.t{break-inside:avoid;box-shadow:none;border:1px solid var(--line)}
+  .side,.topbar,.tabsm,.tools,.chips,.scrim,.sheet{display:none!important}
+  body{background:#fff;color:#000} section.view[hidden]{display:block!important}
+  .col,.panel,details.ref,.stat{background:#fff;border:1px solid #ccc} .card.dark{background:#fff;color:#000}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap hero">
-    <p class="eyebrow">SATA · Service QSE/RSE</p>
-    <h1>Veille réglementaire QSE/RSE</h1>
-    <div class="updated"><span class="dot"></span><span id="updated">Chargement…</span></div>
-    <p class="sub">Textes nouveaux ou à venir pour les domaines des 2 Alpes, de l'Alpe d'Huez, de La Grave et de l'Alpe du Grand Serre : santé-sécurité, remontées mécaniques, environnement, eau, énergie, déchets, RSE, normes ISO, droit social. Mise à jour automatique chaque lundi matin.</p>
-  </div>
-  <svg class="ridge" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V48l90-30 70 22 110-38 90 34 80-18 120 40 90-26 110 20 100-36 120 30 70-14 60 12 90 4V70z" fill="#f4f6f8"/></svg>
-</header>
+<div class="topbar">
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="side" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EAF1F6" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10222F" stroke-width="2.2"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></span>
+  <div><b>Veille SATA</b><small id="upd-m">Chargement…</small></div>
+</div>
+<nav class="tabsm" id="tabsm" aria-label="Sections"></nav>
 
-<main class="wrap">
-  <div class="kpis" id="kpis"></div>
-
-  <nav class="tabs" role="tablist" aria-label="Sections de la veille">
-    <button role="tab" data-tab="echeances">📅 Échéances <span class="n" id="n-ech"></span></button>
-    <button role="tab" data-tab="textes">📄 Textes <span class="n" id="n-txt"></span></button>
-    <button role="tab" data-tab="referentiel">📚 Textes applicables <span class="n" id="n-ref"></span></button>
-    <button role="tab" data-tab="calendrier">🔁 Calendrier <span class="n" id="n-cal"></span></button>
-    <button role="tab" data-tab="journal">🗒️ Journal</button>
-  </nav>
-
-  <section class="tab" data-tab="echeances">
-    <h2>Prochaines échéances <small>actions issues de la veille et obligations récurrentes, 90 jours</small></h2>
-    <div class="panel"><ul class="dl" id="deadlines"></ul></div>
-  </section>
-
-  <section class="tab" data-tab="textes">
-    <h2>Textes suivis <small id="count"></small></h2>
-    <div class="filters">
-      <input class="q" id="q" type="search" placeholder="Rechercher (titre, référence, action…)" aria-label="Rechercher">
-      <select id="f-dom" aria-label="Domaine"><option value="">Tous les domaines</option></select>
-      <select id="f-app" aria-label="Applicabilité"><option value="">Toute applicabilité</option></select>
-      <select id="f-crit" aria-label="Criticité"><option value="">Toute criticité</option></select>
-      <select id="f-site" aria-label="Site"><option value="">Tous les sites</option></select>
+<div class="app">
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10222F" stroke-width="2.2"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></span><div><b>Veille SATA</b><small>QSE / RSE</small></div></div>
+    <div class="nav" id="nav"></div>
+    <div class="doms">
+      <span class="lbl">Domaines</span>
+      <div id="doms"></div>
     </div>
-    <div class="bar">
-      <span id="shown"></span>
-      <span>
-        <button type="button" id="sort">Trier : priorité</button>
-        <button type="button" id="toggle">Tout déplier</button>
-        <button type="button" id="reset">Réinitialiser</button>
-      </span>
-    </div>
-    <div class="list" id="list"></div>
-  </section>
+    <div class="side-foot"><span class="live"></span><span id="upd">Chargement…</span><br><span id="next"></span></div>
+  </aside>
 
-  <section class="tab" data-tab="referentiel">
-    <h2>Textes applicables à la SATA <small id="ref-count"></small></h2>
-    <p class="note">Référentiel de base des textes en vigueur applicables à la SATA, issu de la veille réglementaire de <b>Yannick Vigneron Management</b> (mise à jour au moins deux fois par an), publié avec son accord. Les nouveautés détectées chaque semaine sont dans l'onglet « Textes ».</p>
-    <div class="filters f3">
-      <input class="q" id="rq" type="search" placeholder="Rechercher (intitulé, référence, résumé…)" aria-label="Rechercher dans le référentiel">
-      <select id="r-theme" aria-label="Thème"><option value="">Tous les thèmes</option></select>
-      <select id="r-n1" aria-label="Sujet"><option value="">Tous les sujets</option></select>
-    </div>
-    <div class="bar"><span id="r-shown"></span><span><button type="button" id="r-reset">Réinitialiser</button></span></div>
-    <div class="list" id="ref-list"></div>
-  </section>
+  <main id="main">
+    <!-- Priorités -->
+    <section class="view" data-v="priorites">
+      <div class="head">
+        <h1>Priorités de la veille</h1>
+        <div class="tools">
+          <div class="week" role="group" aria-label="Semaine de détection">
+            <button type="button" id="wk-prev" aria-label="Semaine précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAF1F6" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span id="wk-lbl" aria-live="polite">Toutes les semaines</span>
+            <button type="button" id="wk-next" aria-label="Semaine suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EAF1F6" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB3C2" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q-p" placeholder="Rechercher un texte" aria-label="Rechercher un texte"></label>
+        </div>
+      </div>
+      <p class="intro">Textes nouveaux ou à venir détectés par la veille, classés selon ce qu'ils demandent à la SATA. Touchez une carte pour voir le résumé, l'action et la source.</p>
+      <div class="activef" id="af-p"></div>
+      <div class="colsw" id="sw-p"></div>
+      <div class="cols switch" id="cols-p"></div>
+    </section>
 
-  <section class="tab" data-tab="calendrier">
-    <h2>Calendrier réglementaire <small id="cal-count"></small></h2>
-    <div class="panel" style="overflow-x:auto"><table class="j"><thead><tr><th>Obligation récurrente</th><th class="hide-m">Domaine</th><th>Prochaine échéance</th><th class="hide-m">Périodicité</th><th>Statut</th></tr></thead><tbody id="calendar"></tbody></table></div>
-  </section>
+    <!-- Plan d'action -->
+    <section class="view" data-v="plan" hidden>
+      <div class="head">
+        <h1>Plan d'action réglementaire</h1>
+        <div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB3C2" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q-a" placeholder="Rechercher une action" aria-label="Rechercher une action"></label></div>
+      </div>
+      <p class="intro">Actions à mener pour les textes applicables et obligations récurrentes à respecter, triées par échéance. L'avancement est mis à jour par le service QSE/RSE.</p>
+      <div class="stats" id="stats-a"></div>
+      <div class="progress" id="prog-a"></div>
+      <div class="chips" id="src-a" role="group" aria-label="Origine des actions"></div>
+      <div class="activef" id="af-a"></div>
+      <div class="colsw" id="sw-a"></div>
+      <div class="cols switch" id="cols-a"></div>
+    </section>
 
-  <section class="tab" data-tab="journal">
-    <h2>Journal des veilles</h2>
-    <div class="panel" style="overflow-x:auto"><table class="j"><thead><tr><th>Date</th><th class="hide-m">Période</th><th class="n">Textes</th><th class="n">Applicables</th><th class="n">Criticité élevée</th><th class="hide-m">Faits marquants</th></tr></thead><tbody id="journal"></tbody></table></div>
-  </section>
+    <!-- Échéances -->
+    <section class="view" data-v="echeances" hidden>
+      <div class="head"><h1>Prochaines échéances</h1></div>
+      <p class="intro">Actions de la veille et obligations récurrentes arrivant dans les 90 prochains jours, ainsi que celles déjà dépassées.</p>
+      <div class="activef" id="af-e"></div>
+      <div class="panel"><ul class="tl" id="tl"></ul></div>
+    </section>
 
-  <footer>
-    <p>Veille d'information générée chaque lundi par une routine automatique, puis analysée par le service QSE/RSE. Elle ne remplace pas la lecture des textes officiels : vérifier la source (Légifrance, EUR-Lex, préfecture…) avant toute décision. Les mentions « à confirmer » signalent une information non encore vérifiée sur la source primaire.</p>
-    <p>Contact : service QSE/RSE SATA.</p>
-  </footer>
-</main>
+    <!-- Textes applicables -->
+    <section class="view" data-v="referentiel" hidden>
+      <div class="head">
+        <h1>Textes applicables à la SATA</h1>
+        <div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB3C2" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="q-r" placeholder="Intitulé, référence, résumé…" aria-label="Rechercher dans les textes applicables"></label></div>
+      </div>
+      <p class="intro">Référentiel des textes en vigueur applicables à la SATA, issu de la veille réglementaire de <b>Yannick Vigneron Management</b> (mise à jour au moins deux fois par an), publié avec son accord. Les nouveautés de la semaine sont dans « Priorités ».</p>
+      <div class="chips" id="r-theme" role="group" aria-label="Thème"></div>
+      <div class="selects"><select id="r-n1" aria-label="Sujet"><option value="">Tous les sujets</option></select></div>
+      <p class="count" id="r-count"></p>
+      <div class="rlist" id="r-list"></div>
+    </section>
+
+    <!-- Calendrier -->
+    <section class="view" data-v="calendrier" hidden>
+      <div class="head"><h1>Calendrier réglementaire</h1></div>
+      <p class="intro">Obligations qui reviennent chaque année ou à date fixe (déclarations, contrôles, affichages…).</p>
+      <div class="activef" id="af-c"></div>
+      <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Obligation</th><th class="hide-m">Domaine</th><th>Prochaine échéance</th><th class="hide-m">Périodicité</th><th>Statut</th></tr></thead><tbody id="cal"></tbody></table></div>
+    </section>
+
+    <!-- Journal -->
+    <section class="view" data-v="journal" hidden>
+      <div class="head"><h1>Journal des veilles</h1></div>
+      <p class="intro">Une ligne par passage de la veille automatique.</p>
+      <div class="panel" style="overflow-x:auto"><table><thead><tr><th>Date</th><th class="hide-m">Période</th><th class="n">Textes</th><th class="n">Applicables</th><th class="n">Criticité élevée</th><th class="hide-m">Faits marquants</th></tr></thead><tbody id="jr"></tbody></table></div>
+    </section>
+
+    <footer>Veille d'information générée chaque lundi par une routine automatique, puis analysée par le service QSE/RSE de la SATA. Elle ne remplace pas la lecture des textes officiels : vérifier la source (Légifrance, EUR-Lex, préfecture…) avant toute décision. Les mentions « à confirmer » signalent une information non encore vérifiée sur la source primaire. Contact : service QSE/RSE SATA.</footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden>
+  <div class="sheet-h"><div><span class="id" id="sh-id"></span><h2 id="sh-t"></h2></div><button class="x" id="sh-x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-b" id="sh-b"></div>
+</aside>
 
 <script>
 (function(){
-  "use strict";
-  var DATA = null, sortMode = "prio", opened = false;
-  var CRIT = {"Élevée":0,"Moyenne":1,"Faible":2};
-  var APP = {"Applicable":0,"À analyser":1,"Pour info":2,"Non applicable":3};
-  var SITES = ["Les 2 Alpes","Alpe d'Huez","La Grave","Alpe du Grand Serre"];
-  var $ = function(id){return document.getElementById(id);};
+"use strict";
+var DATA=null, ST={view:"priorites",dom:"",week:-1,colP:0,colA:0,qP:"",qA:"",qR:"",theme:"",n1:"",src:"all",flt:"",refLimit:40};
+var VIEWS=[["priorites","Priorités"],["plan","Plan d'action"],["echeances","Échéances"],["referentiel","Textes applicables"],["calendrier","Calendrier"],["journal","Journal"]];
+var SHORT={"Santé-Sécurité au travail":"Santé-sécurité","Remontées mécaniques & pistes":"Remontées & pistes","Montagne, biodiversité & urbanisme":"Montagne & biodiversité","Eau & neige de culture":"Eau & neige","Véhicules, engins & machines":"Engins & machines","Données personnelles & cybersécurité":"Données & cyber","Déchets & économie circulaire":"Déchets","RSE / CSRD / reporting":"RSE / CSRD","Qualité & normes ISO":"Qualité & ISO"};
+var CRIT={"Élevée":0,"Moyenne":1,"Faible":2};
+var MOIS=["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:null;}
+function d(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null;}
+function fr(s){var x=d(s);return x?x.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
+function frs(s){var x=d(s);return x?x.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}):"";}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
+function daysTo(s){var x=d(s);return x?Math.round((x-today())/864e5):null;}
+function rel(n){return n===null?"":n<0?"dépassée de "+(-n)+" j":n===0?"aujourd'hui":n===1?"demain":"dans "+n+" j";}
+function short(dm){return SHORT[dm]||dm||"";}
+function monday(s){var x=d(s);if(!x)return null;var k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x;}
+function iso(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");}
+function plural(n,w){return n+" "+w+(n>1?"s":"");}
+function closedT(t){return /clos|conforme|sans suite|fait|termin/i.test(t.statut||"");}
 
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-  function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:null;}
-  function d(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null;}
-  function fr(s){var x=d(s);return x?x.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
-  function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
-  function daysTo(s){var x=d(s);return x?Math.round((x-today())/864e5):null;}
-  function cls(map,v,pre){return pre+({"Applicable":"app","À analyser":"ana","Pour info":"info","Élevée":"el","Moyenne":"mo","Faible":"fa"}[v]||"x");}
-  function critClass(v){return {"Élevée":"c-el","Moyenne":"c-mo","Faible":"c-fa"}[v]||"";}
-  function siteMatch(t,site){
-    if(!site)return true;
-    var s=(t.sites||"").toLowerCase();
-    if(/tous/.test(s))return true;
-    return s.indexOf(site.toLowerCase().replace("alpe d'huez","alpe d"))!==-1 || s.indexOf(site.toLowerCase())!==-1;
-  }
-
-  function fillSelect(el,values){values.forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o);});}
-
-  function openCal(){return (DATA.calendrier||[]).filter(function(c){return c.statut!=="Fait"&&c.statut!=="Non applicable";});}
-  function kpis(ts){
-    var app=ts.filter(function(t){return t.applicabilite==="Applicable";}).length;
-    var el=ts.filter(function(t){return t.criticite==="Élevée" && t.applicabilite!=="Non applicable";}).length;
-    var soon=ts.filter(function(t){var n=daysTo(t.echeance);return n!==null&&n<=90&&t.statut!=="Conforme / clos"&&t.statut!=="Sans suite";}).length
-      +openCal().filter(function(c){var n=daysTo(c.echeance);return n!==null&&n<=90;}).length;
-    $("kpis").innerHTML=
-      '<div class="kpi"><b>'+ts.length+'</b><span>textes suivis</span></div>'+
-      '<div class="kpi"><b>'+app+'</b><span>applicables à la SATA</span></div>'+
-      '<div class="kpi alert"><b>'+el+'</b><span>criticité élevée</span></div>'+
-      '<div class="kpi warn"><b>'+soon+'</b><span>échéances ≤ 90 jours</span></div>';
-  }
-
-  function deadlines(ts){
-    var items=ts.filter(function(t){var n=daysTo(t.echeance);return n!==null&&n<=90&&t.statut!=="Conforme / clos"&&t.statut!=="Sans suite";})
-      .map(function(t){return {date:t.echeance,title:t.intitule,sub:t.action||"",href:"#"+t.id,pill:t.criticite||"",pcls:cls(0,t.criticite,"p-")};});
-    openCal().forEach(function(c){var n=daysTo(c.echeance);if(n!==null&&n<=90)items.push({date:c.echeance,title:c.obligation,sub:(c.periodicite||"")+(c.reference?" · "+c.reference:""),href:"#cal-"+c.id,pill:"Récurrent",pcls:"p-dom"});});
-    items.sort(function(a,b){return d(a.date)-d(b.date);});
-    if(!items.length){$("deadlines").innerHTML='<li class="empty" style="display:block">Aucune échéance dans les 90 prochains jours.</li>';return;}
-    $("deadlines").innerHTML=items.map(function(it){
-      var n=daysTo(it.date), state=n<0?"late":(n<=30?"soon":"");
-      var rel=n<0?("dépassée de "+(-n)+" j"):(n===0?"aujourd'hui":"dans "+n+" j");
-      return '<li class="'+state+'"><div class="when">'+fr(it.date)+'<small>'+rel+'</small></div>'+
-        '<div class="what"><a href="'+esc(it.href)+'">'+esc(it.title)+'</a><div>'+esc(it.sub)+'</div></div>'+
-        '<span class="pill '+it.pcls+'">'+esc(it.pill)+'</span></li>';
-    }).join("");
-  }
-
-  function calendar(){
-    var cs=(DATA.calendrier||[]).slice().sort(function(a,b){return (d(a.echeance)||9e15)-(d(b.echeance)||9e15)||String(a.id).localeCompare(String(b.id));});
-    $("cal-count").textContent=cs.length?cs.length+" obligations":"";
-    $("calendar").innerHTML=cs.length?cs.map(function(c){
-      var url=safeUrl(c.lien), n=daysTo(c.echeance);
-      var st=c.statut==="Fait"?"p-app":(c.statut==="En cours"?"p-mo":"");
-      return '<tr id="cal-'+esc(c.id)+'"><td><b>'+esc(c.obligation)+'</b>'+(c.reference?'<div class="muted">'+esc(c.reference)+'</div>':'')+(url?' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗</a>':'')+'</td>'+
-        '<td class="hide-m"><span class="pill p-dom">'+esc(c.domaine||"")+'</span></td>'+
-        '<td class="nowrap'+(n!==null&&n<0&&c.statut!=="Fait"?' late-t':'')+'">'+(c.echeance?fr(c.echeance):'<span class="muted">à planifier</span>')+'</td>'+
-        '<td class="hide-m">'+esc(c.periodicite||"")+'</td>'+
-        '<td>'+(c.applicabilite==="À vérifier"?'<span class="pill p-ana">À vérifier</span> ':'')+'<span class="pill '+st+'">'+esc(c.statut||"")+'</span></td></tr>';
-    }).join(""):'<tr><td colspan="5" class="empty">Pas encore d\'obligation renseignée.</td></tr>';
-  }
-
-  function card(t){
-    var url=safeUrl(t.lien);
-    var n=daysTo(t.echeance);
-    var right=t.echeance?('<b>'+fr(t.echeance)+'</b>échéance action'):(t.vigueur?('<b>'+fr(t.vigueur)+'</b>entrée en vigueur'):'');
-    return '<details class="t '+critClass(t.criticite)+'" id="'+esc(t.id)+'"'+(opened?" open":"")+'>'+
-      '<summary><div class="title">'+esc(t.intitule)+'</div><div class="right">'+right+'</div>'+
-      '<div class="meta">'+
-        '<span class="pill p-dom">'+esc(t.domaine||"")+'</span>'+
-        (t.applicabilite?'<span class="pill '+cls(0,t.applicabilite,"p-")+'">'+esc(t.applicabilite)+'</span>':'')+
-        (t.criticite?'<span class="pill '+cls(0,t.criticite,"p-")+'">Criticité '+esc(t.criticite.toLowerCase())+'</span>':'')+
-        (t.statut?'<span class="pill">'+esc(t.statut)+'</span>':'')+(t.analyse_le?'<span class="pill p-app">✓ Analysé</span>':'')+
-        (t.type?'<span class="pill">'+esc(t.type)+'</span>':'')+
-      '</div></summary>'+
-      '<div class="body">'+
-        '<p class="'+(t.analyse_le?'ok':'wait')+'">'+(t.analyse_le?'✓ Analysé par le service QSE/RSE le '+fr(t.analyse_le):'En attente d\'analyse par le service QSE/RSE')+'</p>'+
-        (t.resume?'<div><h4>Résumé</h4><p>'+esc(t.resume)+'</p></div>':'')+
-        (t.action?'<div class="action"><h4>Action pour la SATA</h4><p>'+esc(t.action)+'</p></div>':'')+
-        '<div class="grid2">'+
-          '<div><h4>Référence</h4><p>'+esc(t.reference||"—")+'</p></div>'+
-          '<div><h4>Sites concernés</h4><p>'+esc(t.sites||"—")+'</p></div>'+
-          '<div><h4>Dates</h4><p>Publié : '+fr(t.publie)+'<br>En vigueur : '+fr(t.vigueur)+'<br>Détecté : '+fr(t.detecte)+'</p></div>'+
-        '</div>'+
-        (url?'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Consulter la source ↗</a> <span style="color:var(--muted);font-size:13px">· '+esc(t.id)+'</span></p>':'<p style="color:var(--muted);font-size:13px">'+esc(t.id)+'</p>')+
-      '</div></details>';
-  }
-
-  function render(){
-    var ts=DATA.textes, q=$("q").value.trim().toLowerCase();
-    var fd=$("f-dom").value, fa=$("f-app").value, fc=$("f-crit").value, fs=$("f-site").value;
-    var rows=ts.filter(function(t){
-      if(fd&&t.domaine!==fd)return false;
-      if(fa&&t.applicabilite!==fa)return false;
-      if(fc&&t.criticite!==fc)return false;
-      if(!siteMatch(t,fs))return false;
-      if(q){var h=[t.intitule,t.reference,t.resume,t.action,t.domaine,t.id,t.sites].join(" ").toLowerCase();if(h.indexOf(q)===-1)return false;}
-      return true;
-    });
-    rows.sort(sortMode==="prio"?function(a,b){
-      return (APP[a.applicabilite]??9)-(APP[b.applicabilite]??9)||(CRIT[a.criticite]??9)-(CRIT[b.criticite]??9)||((d(a.echeance)||9e15)-(d(b.echeance)||9e15));
-    }:function(a,b){return (d(b.detecte)||0)-(d(a.detecte)||0)||String(b.id).localeCompare(String(a.id));});
-    $("list").innerHTML=rows.length?rows.map(card).join(""):'<div class="panel empty">Aucun texte ne correspond à ces filtres.</div>';
-    $("shown").textContent=rows.length+" texte"+(rows.length>1?"s":"")+" affiché"+(rows.length>1?"s":"");
-  }
-
-  function journal(js){
-    js=js.slice().sort(function(a,b){return (d(b.date)||0)-(d(a.date)||0);});
-    $("journal").innerHTML=js.length?js.map(function(j){
-      return '<tr><td>'+fr(j.date)+'</td><td class="hide-m">'+esc(j.periode||"")+'</td><td class="n">'+esc(j.detectes??"")+'</td><td class="n">'+esc(j.applicables??"")+'</td><td class="n">'+esc(j.eleves??"")+'</td><td class="hide-m">'+esc(j.faits||"")+'</td></tr>';
-    }).join(""):'<tr><td colspan="6" class="empty">Pas encore d\'entrée.</td></tr>';
-  }
-
-  function updatedLabel(iso){
-    var x=new Date(iso);
-    if(isNaN(x))return "Mise à jour : "+iso;
-    var s=x.toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
-    return "Dernière mise à jour : "+s.replace(/ à /," à ").replace(/:/,"h");
-  }
-
-  var TABS=["echeances","textes","referentiel","calendrier","journal"];
-  var RTHEME=["Qualité","Sécurité","Environnement","Sécurité + Environnement"];
-  function refCard(r){
-    var recent=r.ajout&&daysTo(r.ajout)!==null&&daysTo(r.ajout)>-365;
-    return '<details class="r" id="'+esc(r.ref.replace(/\s+/g,"-"))+'"><summary><div class="title">'+esc(r.intitule||"(sans titre)")+'</div>'+
-      '<div class="right"><b>'+esc(r.reference||"")+'</b>'+(r.version?'version '+esc(r.version):'')+'</div>'+
-      '<div class="meta"><span class="pill p-dom">'+esc(r.theme)+'</span>'+(r.n1?'<span class="pill">'+esc(r.n1)+'</span>':'')+(r.n2?'<span class="pill">'+esc(r.n2)+'</span>':'')+(r.type?'<span class="pill">'+esc(r.type)+'</span>':'')+(recent?'<span class="pill p-new">Ajouté ou modifié récemment</span>':'')+'</div></summary>'+
-      '<div class="body">'+(r.resume?'<div><h4>Résumé (Yannick Vigneron Management)</h4><p>'+esc(r.resume)+'</p></div>':'')+
-      '<p class="muted">Résumé informatif : seule la lecture du texte officiel fait foi.'+(r.ajout?' · Ajouté ou modifié dans la liste le '+fr(r.ajout):'')+'</p></div></details>';
-  }
-  function renderRef(){
-    var rs=DATA.referentiel||[], q=$("rq").value.trim().toLowerCase(), th=$("r-theme").value, n1=$("r-n1").value;
-    var rows=rs.filter(function(r){
-      if(th&&r.theme!==th)return false; if(n1&&r.n1!==n1)return false;
-      if(q){var h=[r.intitule,r.reference,r.resume,r.n1,r.n2,r.type].join(" ").toLowerCase();if(h.indexOf(q)===-1)return false;}
-      return true;});
-    $("ref-list").innerHTML=rows.length?rows.map(refCard).join(""):'<div class="panel empty">Aucun texte ne correspond à ces filtres.</div>';
-    $("r-shown").textContent=rows.length+" texte"+(rows.length>1?"s":"")+" affiché"+(rows.length>1?"s":"");
-  }
-  function showTab(name,push){
-    if(TABS.indexOf(name)===-1)name="echeances";
-    document.querySelectorAll("section.tab").forEach(function(sec){sec.hidden=sec.getAttribute("data-tab")!==name;});
-    document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===name?"true":"false");});
-    if(push)history.replaceState(null,"","#"+name);
-  }
-  function goTo(hash){
-    var id=hash.replace(/^#/,""); if(!id){showTab("echeances");return;}
-    if(TABS.indexOf(id)!==-1){showTab(id);return;}
-    var el=document.getElementById(id); if(!el){showTab("echeances");return;}
-    var sec=el.closest("section.tab"); showTab(sec?sec.getAttribute("data-tab"):"echeances");
-    if(el.tagName==="DETAILS")el.open=true;
-    setTimeout(function(){el.scrollIntoView({block:"start"});},30);
-  }
-  document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"),true);window.scrollTo({top:document.querySelector(".tabs").offsetTop-8});});});
-  window.addEventListener("hashchange",function(){goTo(location.hash);});
-
-  function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;}).sort(function(x,y){return x.localeCompare(y,"fr");});}
-
-  fetch("data/veille.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
-    DATA=j; var ts=j.textes||[];
-    $("updated").textContent=updatedLabel(j.meta&&j.meta.updated_at);
-    $("count").textContent=ts.length+" au total";
-    fillSelect($("f-dom"),uniq(ts.map(function(t){return t.domaine;})));
-    fillSelect($("f-app"),Object.keys(APP).filter(function(k){return ts.some(function(t){return t.applicabilite===k;});}));
-    fillSelect($("f-crit"),Object.keys(CRIT));
-    fillSelect($("f-site"),SITES);
-    kpis(ts); deadlines(ts); calendar(); journal(j.journal||[]); render();
-    var rs=j.referentiel||[]; $("n-ref").textContent=rs.length; $("ref-count").textContent=rs.length+" textes";
-    fillSelect($("r-theme"),RTHEME.filter(function(t){return rs.some(function(r){return r.theme===t;});}));
-    fillSelect($("r-n1"),uniq(rs.map(function(r){return r.n1;})));
-    renderRef();
-    $("n-txt").textContent=ts.length; $("n-cal").textContent=(j.calendrier||[]).length;
-    $("n-ech").textContent=$("deadlines").querySelectorAll("li:not(.empty)").length;
-    goTo(location.hash);
-  }).catch(function(e){
-    $("updated").textContent="Données indisponibles";
-    $("list").innerHTML='<div class="err">Impossible de charger data/veille.json ('+esc(e.message)+').</div>';
+/* ---------- actions (plan) ---------- */
+function stateOf(s){s=s||"";if(/clos|conforme|fait|termin|sans suite/i.test(s))return 2;if(/cours|planifi|lanc/i.test(s))return 1;return 0;}
+function actions(){
+  var out=[];
+  (DATA.textes||[]).forEach(function(t){
+    if(t.applicabilite!=="Applicable"||!t.action)return;
+    out.push({kind:"t",id:t.id,title:t.intitule,action:t.action,date:t.echeance,dom:t.domaine,crit:t.criticite,st:stateOf(t.statut),statut:t.statut||"Nouveau",src:"Veille",analyse:t.analyse_le,ref:t.reference});
   });
+  (DATA.calendrier||[]).forEach(function(c){
+    if(c.applicabilite==="Non applicable")return;
+    out.push({kind:"c",id:c.id,title:c.obligation,action:(c.periodicite?c.periodicite+". ":"")+(c.reference||""),date:c.echeance,dom:c.domaine,crit:"",st:stateOf(c.statut),statut:c.statut||"À faire",src:"Obligation récurrente",verif:c.applicabilite==="À vérifier",ref:c.reference});
+  });
+  return out;
+}
+function byDate(a,b){return (d(a.date)||9e15)-(d(b.date)||9e15)||(CRIT[a.crit]??9)-(CRIT[b.crit]??9);}
+function match(q,arr){if(!q)return true;return arr.join(" ").toLowerCase().indexOf(q)!==-1;}
 
-  ["rq","r-theme","r-n1"].forEach(function(id){$(id).addEventListener("input",function(){if(DATA)renderRef();});});
-  $("r-reset").addEventListener("click",function(){["rq","r-theme","r-n1"].forEach(function(id){$(id).value="";});renderRef();});
-  ["q","f-dom","f-app","f-crit","f-site"].forEach(function(id){$(id).addEventListener("input",function(){if(DATA)render();});});
-  $("sort").addEventListener("click",function(){sortMode=sortMode==="prio"?"date":"prio";this.textContent="Trier : "+(sortMode==="prio"?"priorité":"plus récents");render();});
-  $("toggle").addEventListener("click",function(){opened=!opened;this.textContent=opened?"Tout replier":"Tout déplier";document.querySelectorAll("details.t").forEach(function(x){x.open=opened;});});
-  $("reset").addEventListener("click",function(){["q","f-dom","f-app","f-crit","f-site"].forEach(function(id){$(id).value="";});render();});
+/* ---------- navigation ---------- */
+function counts(){
+  var ts=DATA.textes||[], as=actions();
+  return {priorites:ts.length,plan:as.filter(function(a){return a.st<2;}).length,echeances:echItems().length,referentiel:(DATA.referentiel||[]).length,calendrier:(DATA.calendrier||[]).length,journal:""};
+}
+function buildNav(){
+  var c=counts();
+  var late=actions().filter(function(a){var n=daysTo(a.date);return a.st<2&&n!==null&&n<0;}).length;
+  $("nav").innerHTML=VIEWS.map(function(v){
+    var hot=(v[0]==="plan"&&late)||(v[0]==="echeances");
+    return '<button type="button" data-v="'+v[0]+'"'+(ST.view===v[0]?' aria-current="page"':'')+'>'+esc(v[1])+(c[v[0]]!==""?' <span class="c'+(hot?' hot':'')+'">'+c[v[0]]+'</span>':'')+'</button>';
+  }).join("");
+  $("tabsm").innerHTML=VIEWS.map(function(v){return '<button type="button" data-v="'+v[0]+'"'+(ST.view===v[0]?' aria-current="page"':'')+'>'+esc(v[1])+'</button>';}).join("");
+  var ds={};(DATA.textes||[]).forEach(function(t){if(t.domaine)ds[t.domaine]=(ds[t.domaine]||0)+1;});
+  (DATA.calendrier||[]).forEach(function(t){if(t.domaine&&!ds[t.domaine])ds[t.domaine]=0;});
+  var keys=Object.keys(ds).sort(function(a,b){return ds[b]-ds[a]||a.localeCompare(b,"fr");});
+  $("doms").innerHTML='<button type="button" data-d=""'+(ST.dom===""?' aria-pressed="true"':' aria-pressed="false"')+'>Tous les domaines</button>'+keys.map(function(k){
+    return '<button type="button" data-d="'+esc(k)+'" aria-pressed="'+(ST.dom===k)+'" title="'+esc(k)+'">'+esc(short(k))+' <span class="c">'+(ds[k]||"")+'</span></button>';
+  }).join("");
+}
+function domBadge(id){
+  var el=$(id); if(!el)return;
+  if(ST.dom){el.className="activef on";el.innerHTML='Domaine : <b style="color:var(--ink)">'+esc(ST.dom)+'</b> <button type="button" data-clear="1">Retirer ✕</button>';}
+  else{el.className="activef";el.innerHTML="";}
+}
+function show(v,push){
+  if(!VIEWS.some(function(x){return x[0]===v;}))v="priorites";
+  ST.view=v;
+  document.querySelectorAll("section.view").forEach(function(s){s.hidden=s.getAttribute("data-v")!==v;});
+  document.querySelectorAll("#nav button,#tabsm button").forEach(function(b){if(b.getAttribute("data-v")===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  if(push)history.replaceState(null,"","#"+v);
+  var cur=document.querySelector('#tabsm [aria-current="page"]'); if(cur&&cur.scrollIntoView)cur.scrollIntoView({inline:"center",block:"nearest"});
+  closeSide();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-v]"); if(b&&b.tagName==="BUTTON"){show(b.getAttribute("data-v"),true);window.scrollTo({top:0});return;}
+  var dm=e.target.closest("[data-d]"); if(dm){ST.dom=dm.getAttribute("data-d");renderAll();closeSide();return;}
+  if(e.target.closest("[data-clear]")){ST.dom="";renderAll();return;}
+  var o=e.target.closest("[data-open]"); if(o){openSheet(o.getAttribute("data-open"));return;}
+});
 
+/* ---------- priorités ---------- */
+function weeks(){
+  var m={};(DATA.textes||[]).forEach(function(t){var w=monday(t.detecte);if(w)m[iso(w)]=1;});
+  return Object.keys(m).sort().reverse();
+}
+function renderPrio(){
+  var ws=weeks(), wk=ST.week>=0?ws[ST.week]:null, q=ST.qP.toLowerCase();
+  $("wk-lbl").textContent=wk?"Semaine du "+frs(wk):"Toutes les semaines";
+  $("wk-prev").disabled=ST.week>=ws.length-1; $("wk-next").disabled=ST.week<0;
+  var ts=(DATA.textes||[]).filter(function(t){
+    if(ST.dom&&t.domaine!==ST.dom)return false;
+    if(wk){var w=monday(t.detecte);if(!w||iso(w)!==wk)return false;}
+    return match(q,[t.intitule,t.reference,t.resume,t.action,t.domaine,t.id,t.sites]);
+  });
+  var cols=[
+    {k:"Applicable",h:"À traiter",sub:"applicables à la SATA",dot:"d-red",kc:"k-red",dark:false},
+    {k:"À analyser",h:"À analyser",sub:"applicabilité à vérifier",dot:"d-or",kc:"k-or",dark:false},
+    {k:"Pour info",h:"Pour info",sub:"à connaître, sans action",dot:"d-blue",kc:"k-blue",dark:true}
+  ];
+  var groups=cols.map(function(c){
+    return ts.filter(function(t){return c.k==="Pour info"?(t.applicabilite==="Pour info"||t.applicabilite==="Non applicable"):t.applicabilite===c.k;})
+      .sort(function(a,b){return (CRIT[a.criticite]??9)-(CRIT[b.criticite]??9)||((d(a.echeance)||d(a.vigueur)||9e15)-(d(b.echeance)||d(b.vigueur)||9e15));});
+  });
+  $("sw-p").innerHTML=cols.map(function(c,i){return '<button type="button" data-colp="'+i+'" aria-pressed="'+(ST.colP===i)+'"><b>'+groups[i].length+'</b><span>'+c.h+'</span></button>';}).join("");
+  $("cols-p").innerHTML=cols.map(function(c,i){
+    var g=groups[i];
+    return '<section class="col'+(ST.colP===i?' cur':'')+'" aria-label="'+c.h+'"><div class="col-h"><span class="dot '+c.dot+'"></span><h2>'+c.h+'<small>'+c.sub+'</small></h2><span class="n">'+g.length+'</span></div>'+
+      (g.length?g.map(function(t){
+        var dt=t.echeance||t.vigueur, n=daysTo(t.echeance);
+        var when=t.echeance?(n!==null&&n<0&&!closedT(t)?"En retard":frs(t.echeance)):(t.vigueur?"En vigueur "+frs(t.vigueur):"");
+        return '<button type="button" class="card'+(c.dark?' dark':'')+'" data-open="'+esc(t.id)+'"><span class="k '+c.kc+'">'+esc([when,short(t.domaine)].filter(Boolean).join(" · "))+'</span>'+
+          '<span class="t">'+esc(t.intitule)+'</span>'+(t.action&&!c.dark?'<span class="s">'+esc(t.action)+'</span>':'')+
+          '<span class="tags">'+(t.criticite==="Élevée"?'<span class="tag el">Criticité élevée</span>':'')+(t.analyse_le?'<span class="tag ok">✓ Analysé</span>':'')+'</span></button>';
+      }).join(""):'<p class="empty">Rien ici'+(ST.dom||ST.qP||ST.week>=0?' avec ces filtres':'')+'.</p>')+'</section>';
+  }).join("");
+  domBadge("af-p");
+}
+$("wk-prev").addEventListener("click",function(){ST.week++;renderPrio();});
+$("wk-next").addEventListener("click",function(){ST.week--;renderPrio();});
+$("q-p").addEventListener("input",function(){ST.qP=this.value.trim();renderPrio();});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-colp]");if(b){ST.colP=+b.getAttribute("data-colp");renderPrio();}var a=e.target.closest("[data-cola]");if(a){ST.colA=+a.getAttribute("data-cola");renderPlan();}});
+
+/* ---------- plan d'action ---------- */
+function renderPlan(){
+  var all=actions().filter(function(a){return !ST.dom||a.dom===ST.dom;});
+  var q=ST.qA.toLowerCase();
+  var open=all.filter(function(a){return a.st<2;});
+  var late=open.filter(function(a){var n=daysTo(a.date);return n!==null&&n<0;});
+  var soon=open.filter(function(a){var n=daysTo(a.date);return n!==null&&n>=0&&n<=30;});
+  var none=open.filter(function(a){return !a.date;});
+  var done=all.filter(function(a){return a.st===2;});
+  $("stats-a").innerHTML=[
+    ["late","red",late.length,"en retard"],["soon","or",soon.length,"à échéance ≤ 30 j"],["none","",none.length,"sans échéance fixée"],["done","green",done.length,"réalisées"]
+  ].map(function(s){return '<button type="button" class="stat '+s[1]+'" data-flt="'+s[0]+'" aria-pressed="'+(ST.flt===s[0])+'"><b>'+s[2]+'</b><span>'+s[3]+'</span></button>';}).join("");
+  var tot=all.length||1, nb=[0,0,0]; all.forEach(function(a){nb[a.st]++;});
+  var pct=Math.round(nb[2]*100/tot);
+  $("prog-a").innerHTML='<b style="font-family:var(--display);font-size:22px">'+pct+' %</b><span class="muted" style="font-size:13px">réalisé sur '+plural(all.length,"action")+'</span>'+
+    '<div class="bar" role="img" aria-label="'+nb[2]+' faites, '+nb[1]+' en cours, '+nb[0]+' à lancer"><i style="width:'+(nb[2]*100/tot)+'%;background:var(--green)"></i><i style="width:'+(nb[1]*100/tot)+'%;background:var(--or2)"></i></div>'+
+    '<div class="legend"><span><span class="dot d-green"></span>Fait '+nb[2]+'</span><span><span class="dot d-or"></span>En cours '+nb[1]+'</span><span><span class="dot" style="background:#0A1520;border:1px solid var(--line2)"></span>À lancer '+nb[0]+'</span></div>';
+  $("src-a").innerHTML=[["all","Toutes"],["Veille","Issues de la veille"],["Obligation récurrente","Obligations récurrentes"]].map(function(s){
+    return '<button type="button" class="chip" data-src="'+s[0]+'" aria-pressed="'+(ST.src===s[0])+'">'+s[1]+'</button>';}).join("")+
+    (ST.flt?'<button type="button" class="chip" data-flt="" aria-pressed="false">Retirer le filtre ✕</button>':'');
+  var rows=all.filter(function(a){
+    if(ST.src!=="all"&&a.src!==ST.src)return false;
+    var n=daysTo(a.date);
+    if(ST.flt==="late"&&!(a.st<2&&n!==null&&n<0))return false;
+    if(ST.flt==="soon"&&!(a.st<2&&n!==null&&n>=0&&n<=30))return false;
+    if(ST.flt==="none"&&!(a.st<2&&!a.date))return false;
+    if(ST.flt==="done"&&a.st!==2)return false;
+    return match(q,[a.title,a.action,a.dom,a.id,a.ref]);
+  }).sort(byDate);
+  var cols=[{h:"À lancer",dot:"d-red"},{h:"En cours",dot:"d-or"},{h:"Fait",dot:"d-green"}];
+  var groups=[0,1,2].map(function(s){return rows.filter(function(a){return a.st===s;});});
+  if(ST.flt==="done")ST.colA=2; else if(ST.flt&&ST.colA===2)ST.colA=0;
+  $("sw-a").innerHTML=cols.map(function(c,i){return '<button type="button" data-cola="'+i+'" aria-pressed="'+(ST.colA===i)+'"><b>'+groups[i].length+'</b><span>'+c.h+'</span></button>';}).join("");
+  $("cols-a").innerHTML=cols.map(function(c,i){
+    var g=groups[i];
+    return '<section class="col'+(ST.colA===i?' cur':'')+'" aria-label="'+c.h+'"><div class="col-h"><span class="dot '+c.dot+'"></span><h2>'+c.h+'</h2><span class="n">'+g.length+'</span></div>'+
+      (g.length?g.map(acard).join(""):'<p class="empty">Aucune action.</p>')+'</section>';
+  }).join("");
+  domBadge("af-a");
+}
+function calBadge(date,done){
+  var x=d(date);
+  if(!x)return '<span class="cal none" aria-label="Sans échéance"><i>Date</i><b>à fixer</b></span>';
+  var n=daysTo(date), c=done?"":(n<0?"late":(n<=30?"soon":""));
+  return '<span class="cal '+c+'"><i>'+MOIS[x.getMonth()]+'</i><b>'+x.getDate()+'</b><small>'+x.getFullYear()+'</small></span>';
+}
+function acard(a){
+  var n=daysTo(a.date), done=a.st===2;
+  var k=done?"Réalisé":(a.date?(n<0?"En retard · ":"")+rel(n):"Échéance à fixer");
+  var kc=done?"k-green":(n!==null&&n<0?"k-red":(n!==null&&n<=30?"k-or":""));
+  return '<button type="button" class="card acard" data-open="'+esc(a.id)+'">'+calBadge(a.date,done)+'<span style="min-width:0">'+
+    '<span class="k '+kc+'" style="'+(kc?'':'color:#5B6B78')+'">'+esc(k)+'</span><span class="t">'+esc(a.title)+'</span>'+
+    (a.kind==="t"?'<span class="s">'+esc(a.action)+'</span>':'')+
+    '<span class="tags"><span class="tag">'+esc(short(a.dom))+'</span><span class="tag">'+(a.kind==="t"?esc(a.id):"Récurrent")+'</span>'+(a.crit==="Élevée"?'<span class="tag el">Criticité élevée</span>':'')+(a.verif?'<span class="tag">Applicabilité à vérifier</span>':'')+(a.analyse?'<span class="tag ok">✓ Analysé</span>':'')+'</span></span></button>';
+}
+$("q-a").addEventListener("input",function(){ST.qA=this.value.trim();renderPlan();});
+document.addEventListener("click",function(e){
+  var f=e.target.closest("[data-flt]"); if(f){var v=f.getAttribute("data-flt");ST.flt=ST.flt===v?"":v;renderPlan();return;}
+  var s=e.target.closest("[data-src]"); if(s){ST.src=s.getAttribute("data-src");renderPlan();}
+});
+
+/* ---------- échéances ---------- */
+function echItems(){
+  return actions().filter(function(a){var n=daysTo(a.date);return a.st<2&&n!==null&&n<=90&&(!ST.dom||a.dom===ST.dom);}).sort(byDate);
+}
+function renderEch(){
+  var it=echItems();
+  $("tl").innerHTML=it.length?it.map(function(a){
+    var n=daysTo(a.date), c=n<0?"late":(n<=30?"soon":"");
+    return '<li class="'+c+'"><button type="button" data-open="'+esc(a.id)+'"><span class="w-d">'+fr(a.date)+'<small>'+rel(n)+'</small></span>'+
+      '<span style="min-width:0"><span class="w-t">'+esc(a.title)+'</span><span class="w-s">'+esc(a.kind==="t"?a.action:a.action)+'</span></span>'+
+      '<span class="pl '+(a.kind==="c"?"blue":(a.crit==="Élevée"?"red":"or"))+'">'+(a.kind==="c"?"Récurrent":esc(short(a.dom)))+'</span></button></li>';
+  }).join(""):'<li class="empty">Aucune échéance dans les 90 prochains jours.</li>';
+  domBadge("af-e");
+}
+
+/* ---------- textes applicables ---------- */
+var RTHEME=["Qualité","Sécurité","Environnement","Sécurité + Environnement"];
+function renderRef(){
+  var rs=DATA.referentiel||[], q=ST.qR.toLowerCase();
+  var rows=rs.filter(function(r){if(ST.theme&&r.theme!==ST.theme)return false;if(ST.n1&&r.n1!==ST.n1)return false;return match(q,[r.intitule,r.reference,r.resume,r.n1,r.n2,r.type]);});
+  $("r-count").textContent=plural(rows.length,"texte")+(rows.length!==rs.length?" sur "+rs.length:"");
+  var shown=rows.slice(0,ST.refLimit);
+  $("r-list").innerHTML=(shown.length?shown.map(function(r){
+    var recent=r.ajout&&daysTo(r.ajout)!==null&&daysTo(r.ajout)>-365;
+    return '<details class="ref" id="'+esc(String(r.ref).replace(/\s+/g,"-"))+'"><summary><span class="rt">'+esc(r.intitule||"(sans titre)")+'</span><span class="rr"><b>'+esc(r.reference||"")+'</b>'+(r.version?"version "+esc(r.version):"")+'</span>'+
+      '<span class="meta"><span class="pl or">'+esc(r.theme)+'</span>'+(r.n1?'<span class="pl">'+esc(r.n1)+'</span>':'')+(r.n2?'<span class="pl">'+esc(r.n2)+'</span>':'')+(r.type?'<span class="pl">'+esc(r.type)+'</span>':'')+(recent?'<span class="pl green">Ajouté ou modifié récemment</span>':'')+'</span></summary>'+
+      '<div class="rb">'+(r.resume?'<p>'+esc(r.resume)+'</p>':'')+'<span class="muted">Résumé Yannick Vigneron Management, informatif : seul le texte officiel fait foi.'+(r.ajout?' · Ajouté ou modifié le '+fr(r.ajout):'')+'</span></div></details>';
+  }).join(""):'<p class="empty">Aucun texte ne correspond.</p>')+
+  (rows.length>ST.refLimit?'<button type="button" class="more" id="r-more">Afficher '+Math.min(40,rows.length-ST.refLimit)+' de plus ('+(rows.length-ST.refLimit)+' restants)</button>':'');
+  $("r-theme").innerHTML=[""].concat(RTHEME.filter(function(t){return rs.some(function(r){return r.theme===t;});})).map(function(t){
+    return '<button type="button" class="chip" data-th="'+esc(t)+'" aria-pressed="'+(ST.theme===t)+'">'+(t||"Tous")+'</button>';}).join("");
+}
+$("q-r").addEventListener("input",function(){ST.qR=this.value.trim();ST.refLimit=40;renderRef();});
+$("r-n1").addEventListener("change",function(){ST.n1=this.value;ST.refLimit=40;renderRef();});
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-th]"); if(t){ST.theme=t.getAttribute("data-th");ST.refLimit=40;renderRef();return;}
+  if(e.target.id==="r-more"){ST.refLimit+=40;renderRef();}
+});
+
+/* ---------- calendrier / journal ---------- */
+function renderCal(){
+  var cs=(DATA.calendrier||[]).filter(function(c){return !ST.dom||c.domaine===ST.dom;}).sort(function(a,b){return (d(a.echeance)||9e15)-(d(b.echeance)||9e15);});
+  $("cal").innerHTML=cs.length?cs.map(function(c){
+    var url=safeUrl(c.lien), n=daysTo(c.echeance), st=stateOf(c.statut);
+    return '<tr><td><button type="button" data-open="'+esc(c.id)+'" style="all:unset;cursor:pointer;font-weight:600">'+esc(c.obligation)+'</button>'+(c.reference?'<div class="muted">'+esc(c.reference)+'</div>':'')+(url?'<a class="muted" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>':'')+'</td>'+
+      '<td class="hide-m"><span class="pl">'+esc(short(c.domaine))+'</span></td>'+
+      '<td class="nowrap" style="'+(n!==null&&n<0&&st<2?'color:var(--red);font-weight:700':'')+'">'+(c.echeance?fr(c.echeance):'<span class="muted">à planifier</span>')+'</td>'+
+      '<td class="hide-m">'+esc(c.periodicite||"")+'</td>'+
+      '<td>'+(c.applicabilite==="À vérifier"?'<span class="pl or">À vérifier</span> ':'')+'<span class="pl '+(st===2?"green":st===1?"or":"")+'">'+esc(c.statut||"")+'</span></td></tr>';
+  }).join(""):'<tr><td colspan="5" class="empty">Aucune obligation.</td></tr>';
+  domBadge("af-c");
+}
+function renderJr(){
+  var js=(DATA.journal||[]).slice().sort(function(a,b){return (d(b.date)||0)-(d(a.date)||0);});
+  $("jr").innerHTML=js.length?js.map(function(j){
+    return '<tr><td class="nowrap">'+fr(j.date)+'</td><td class="hide-m">'+esc(j.periode||"")+'</td><td class="n">'+esc(j.detectes??"")+'</td><td class="n">'+esc(j.applicables??"")+'</td><td class="n">'+esc(j.eleves??"")+'</td><td class="hide-m">'+esc(j.faits||"")+'</td></tr>';
+  }).join(""):'<tr><td colspan="6" class="empty">Pas encore d\'entrée.</td></tr>';
+}
+
+/* ---------- fiche ---------- */
+var lastFocus=null;
+function openSheet(id){
+  var t=(DATA.textes||[]).filter(function(x){return x.id===id;})[0], c=(DATA.calendrier||[]).filter(function(x){return x.id===id;})[0];
+  if(!t&&!c)return;
+  lastFocus=document.activeElement;
+  var b="", url;
+  if(t){
+    url=safeUrl(t.lien);
+    $("sh-id").textContent=t.id+" · "+(t.domaine||"");
+    $("sh-t").textContent=t.intitule;
+    b+='<div class="tags">'+(t.applicabilite?'<span class="tag'+(t.applicabilite==="Applicable"?' el':'')+'">'+esc(t.applicabilite)+'</span>':'')+(t.criticite?'<span class="tag">Criticité '+esc(t.criticite.toLowerCase())+'</span>':'')+(t.statut?'<span class="tag">'+esc(t.statut)+'</span>':'')+(t.type?'<span class="tag">'+esc(t.type)+'</span>':'')+'</div>';
+    b+='<p class="'+(t.analyse_le?'ok-l':'wait-l')+'">'+(t.analyse_le?'✓ Analysé par le service QSE/RSE le '+fr(t.analyse_le):'En attente d\'analyse par le service QSE/RSE')+'</p>';
+    if(t.action)b+='<div class="actbox"><h3>Action pour la SATA</h3><p>'+esc(t.action)+'</p>'+(t.echeance?'<div class="due">Échéance : <b>'+fr(t.echeance)+'</b> · '+rel(daysTo(t.echeance))+'</div>':'')+'</div>';
+    if(t.resume)b+='<div><h3>Résumé</h3><p>'+esc(t.resume)+'</p></div>';
+    b+='<div class="facts"><div><h3>Référence</h3><p>'+esc(t.reference||"—")+'</p></div><div><h3>Sites concernés</h3><p>'+esc(t.sites||"—")+'</p></div><div><h3>Publication</h3><p>'+fr(t.publie)+'</p></div><div><h3>Entrée en vigueur</h3><p>'+fr(t.vigueur)+'</p></div><div><h3>Détecté par la veille</h3><p>'+fr(t.detecte)+'</p></div></div>';
+  }else{
+    url=safeUrl(c.lien);
+    $("sh-id").textContent=c.id+" · "+(c.domaine||"");
+    $("sh-t").textContent=c.obligation;
+    b+='<div class="tags"><span class="tag">Obligation récurrente</span><span class="tag">'+esc(c.statut||"")+'</span>'+(c.applicabilite==="À vérifier"?'<span class="tag">Applicabilité à vérifier</span>':'')+'</div>';
+    b+='<div class="actbox"><h3>Prochaine échéance</h3><p><b>'+(c.echeance?fr(c.echeance)+'</b> · '+rel(daysTo(c.echeance)):'à planifier</b>')+'</p><div class="due">'+esc(c.periodicite||"")+'</div></div>';
+    b+='<div class="facts"><div><h3>Référence</h3><p>'+esc(c.reference||"—")+'</p></div><div><h3>Sites concernés</h3><p>'+esc(c.sites||"—")+'</p></div></div>';
+  }
+  if(url)b+='<a class="src" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Consulter la source officielle ↗</a>';
+  $("sh-b").innerHTML=b; $("sh-b").scrollTop=0;
+  var sh=$("sheet"); sh.hidden=false; requestAnimationFrame(function(){sh.classList.add("on");$("scrim").classList.add("on");});
+  document.body.style.overflow="hidden";
+  history.replaceState(null,"","#"+id);
+  setTimeout(function(){$("sh-x").focus();},50);
+}
+function closeSheet(){
+  var sh=$("sheet"); if(sh.hidden)return;
+  sh.classList.remove("on"); $("scrim").classList.remove("on"); document.body.style.overflow="";
+  setTimeout(function(){sh.hidden=true;},200);
+  history.replaceState(null,"","#"+ST.view);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$("sh-x").addEventListener("click",closeSheet);
+$("scrim").addEventListener("click",function(){closeSheet();closeSide();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeSheet();closeSide();}});
+
+/* ---------- menu mobile ---------- */
+function closeSide(){$("side").classList.remove("on");$("burger").setAttribute("aria-expanded","false");if($("sheet").hidden)$("scrim").classList.remove("on");}
+$("burger").addEventListener("click",function(){$("side").classList.add("on");$("scrim").classList.add("on");this.setAttribute("aria-expanded","true");});
+
+/* ---------- chargement ---------- */
+function updatedLabel(s){
+  var x=new Date(s); if(isNaN(x))return "Mise à jour : "+(s||"?");
+  return "Mise à jour le "+x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",timeZone:"Europe/Paris"})+" à "+x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h");
+}
+function nextMonday(){var t=today(),k=(8-t.getDay())%7||7;t.setDate(t.getDate()+k);return t.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});}
+function renderAll(){buildNav();renderPrio();renderPlan();renderEch();renderCal();}
+function route(){
+  var h=location.hash.replace(/^#/,"");
+  if(!h){show("priorites");return;}
+  if(VIEWS.some(function(v){return v[0]===h;})){show(h);closeSheet();return;}
+  var isT=(DATA.textes||[]).some(function(t){return t.id===h;}), isC=(DATA.calendrier||[]).some(function(c){return c.id===h;});
+  if(isT||isC){show(isT?"priorites":"calendrier");openSheet(h);return;}
+  var el=document.getElementById(h); if(el&&el.tagName==="DETAILS"){show("referentiel");el.open=true;setTimeout(function(){el.scrollIntoView({block:"start"});},30);return;}
+  show("priorites");
+}
+window.addEventListener("hashchange",route);
+
+fetch("data/veille.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){
+  DATA=j;
+  var u=updatedLabel(j.meta&&j.meta.updated_at); $("upd").textContent=u; $("upd-m").textContent=u;
+  $("next").innerHTML="Prochaine veille : <b>"+nextMonday()+"</b>";
+  var n1=[];(j.referentiel||[]).forEach(function(r){if(r.n1&&n1.indexOf(r.n1)===-1)n1.push(r.n1);});
+  n1.sort(function(a,b){return a.localeCompare(b,"fr");}).forEach(function(v){var o=document.createElement("option");o.value=v;o.textContent=v;$("r-n1").appendChild(o);});
+  renderAll(); renderRef(); renderJr(); route();
+}).catch(function(e){
+  $("upd").textContent=$("upd-m").textContent="Données indisponibles";
+  $("cols-p").innerHTML='<div class="err">Impossible de charger les données de la veille ('+esc(e.message)+'). Réessayez dans un instant.</div>';
+});
 })();
 </script>
 </body>
