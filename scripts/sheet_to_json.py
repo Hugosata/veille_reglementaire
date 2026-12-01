@@ -10,6 +10,9 @@ veille_raw.json / journal_raw.json : la valeur renvoyée par readCells (objet av
 une clé "rows" indexée par numéro de ligne, ligne 1 = en-têtes) pour les onglets
 « Veille » (A1:Q…) et « Journal des veilles » (A1:F…).
 
+Option --referentiel : la valeur readCells de l'onglet « Textes applicables (YVM) » (A1:Q…) ;
+seuls thème, niveaux, type, référence, version, intitulé, résumé et date d'ajout sont publiés
+(jamais le résultat d'évaluation, l'évaluateur ni les commentaires internes).
 Option --calendrier : la valeur readCells de l'onglet « Calendrier réglementaire » (A1:M…).
 
 Seules les colonnes publiques sont exportées : ni pilote, ni « Analysé par », ni « Diffusé à »,
@@ -26,6 +29,10 @@ VEILLE_COLS = [
     "vigueur", "action", "echeance", "statut", "type", "reference", "resume",
     "sites", "_pilote", "lien", "publie",
     "_analyse_par", "analyse_le", "_diffuse_a", "_ref_qse",
+]
+REF_COLS = [
+    "ref", "theme", "n1", "n2", "type", "reference", "version", "intitule", "resume",
+    "_processus", "_facon", "_resultat", "_date_eval", "_par", "_comm_eval", "ajout", "_comm_yvm",
 ]
 CAL_COLS = [
     "id", "obligation", "domaine", "echeance", "periodicite", "applicabilite",
@@ -73,6 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--veille", required=True)
     ap.add_argument("--journal")
+    ap.add_argument("--referentiel", help="readCells de l'onglet « Textes applicables (YVM) » (A1:Q…)")
     ap.add_argument("--calendrier", help="readCells de l'onglet « Calendrier réglementaire » (A1:M…)")
     ap.add_argument("--out", default="data/veille.json")
     ap.add_argument("--updated-at", help="ISO 8601 ; par défaut maintenant (Europe/Paris)")
@@ -91,6 +99,11 @@ def main():
             calendrier = [c for c in rows_of(json.load(f), CAL_COLS)
                           if c.get("id") and c.get("applicabilite") != "Non applicable"]
 
+    referentiel = []
+    if a.referentiel:
+        with open(a.referentiel, encoding="utf-8") as f:
+            referentiel = [r for r in rows_of(json.load(f), REF_COLS) if r.get("ref")]
+
     updated = a.updated_at or datetime.now(ZoneInfo("Europe/Paris")).isoformat(timespec="minutes")
     data = {
         "meta": {
@@ -101,10 +114,11 @@ def main():
         "textes": textes,
         "journal": journal,
         "calendrier": calendrier,
+        "referentiel": referentiel,
     }
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f"{len(textes)} textes, {len(calendrier)} obligations du calendrier, {len(journal)} entrées de journal -> {a.out} (maj {updated})")
+    print(f"{len(textes)} textes, {len(referentiel)} textes du référentiel YVM, {len(calendrier)} obligations du calendrier, {len(journal)} entrées de journal -> {a.out} (maj {updated})")
 
 
 if __name__ == "__main__":

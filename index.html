@@ -100,6 +100,13 @@ footer p{margin:6px 0}
 .tabs button[aria-selected="true"] .n{background:rgba(255,255,255,.2);color:#fff}
 section.tab{margin-top:14px}
 section.tab[hidden]{display:none}
+.note{margin:-4px 0 14px;color:var(--muted);font-size:13px;max-width:860px}
+.filters.f3{grid-template-columns:2fr 1fr 1.4fr}
+details.r{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 2px rgba(16,34,47,.05);border-left:4px solid #b9a6e0}
+details.r summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+details.r summary::-webkit-details-marker{display:none}
+details.r .body p{white-space:pre-line}
+.p-new{background:#fff3cd;color:#8a6d00}
 .muted{color:var(--muted);font-size:12px;margin-top:2px}
 .nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
 .late-t{color:var(--red);font-weight:700}
@@ -107,6 +114,7 @@ p.ok{margin:0;font-size:13px;color:var(--green);font-weight:600}
 p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
 .err{background:var(--red-bg);color:var(--red);padding:14px;border-radius:10px}
 @media (max-width:860px){
+  .filters.f3{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .filters{grid-template-columns:1fr 1fr}
   .filters .q{grid-column:1/-1}
@@ -141,6 +149,7 @@ p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
   <nav class="tabs" role="tablist" aria-label="Sections de la veille">
     <button role="tab" data-tab="echeances">📅 Échéances <span class="n" id="n-ech"></span></button>
     <button role="tab" data-tab="textes">📄 Textes <span class="n" id="n-txt"></span></button>
+    <button role="tab" data-tab="referentiel">📚 Textes applicables <span class="n" id="n-ref"></span></button>
     <button role="tab" data-tab="calendrier">🔁 Calendrier <span class="n" id="n-cal"></span></button>
     <button role="tab" data-tab="journal">🗒️ Journal</button>
   </nav>
@@ -168,6 +177,18 @@ p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
       </span>
     </div>
     <div class="list" id="list"></div>
+  </section>
+
+  <section class="tab" data-tab="referentiel">
+    <h2>Textes applicables à la SATA <small id="ref-count"></small></h2>
+    <p class="note">Référentiel de base des textes en vigueur applicables à la SATA, issu de la veille réglementaire de <b>Yannick Vigneron Management</b> (mise à jour au moins deux fois par an), publié avec son accord. Les nouveautés détectées chaque semaine sont dans l'onglet « Textes ».</p>
+    <div class="filters f3">
+      <input class="q" id="rq" type="search" placeholder="Rechercher (intitulé, référence, résumé…)" aria-label="Rechercher dans le référentiel">
+      <select id="r-theme" aria-label="Thème"><option value="">Tous les thèmes</option></select>
+      <select id="r-n1" aria-label="Sujet"><option value="">Tous les sujets</option></select>
+    </div>
+    <div class="bar"><span id="r-shown"></span><span><button type="button" id="r-reset">Réinitialiser</button></span></div>
+    <div class="list" id="ref-list"></div>
   </section>
 
   <section class="tab" data-tab="calendrier">
@@ -312,7 +333,25 @@ p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
     return "Dernière mise à jour : "+s.replace(/ à /," à ").replace(/:/,"h");
   }
 
-  var TABS=["echeances","textes","calendrier","journal"];
+  var TABS=["echeances","textes","referentiel","calendrier","journal"];
+  var RTHEME=["Qualité","Sécurité","Environnement","Sécurité + Environnement"];
+  function refCard(r){
+    var recent=r.ajout&&daysTo(r.ajout)!==null&&daysTo(r.ajout)>-365;
+    return '<details class="r" id="'+esc(r.ref.replace(/\s+/g,"-"))+'"><summary><div class="title">'+esc(r.intitule||"(sans titre)")+'</div>'+
+      '<div class="right"><b>'+esc(r.reference||"")+'</b>'+(r.version?'version '+esc(r.version):'')+'</div>'+
+      '<div class="meta"><span class="pill p-dom">'+esc(r.theme)+'</span>'+(r.n1?'<span class="pill">'+esc(r.n1)+'</span>':'')+(r.n2?'<span class="pill">'+esc(r.n2)+'</span>':'')+(r.type?'<span class="pill">'+esc(r.type)+'</span>':'')+(recent?'<span class="pill p-new">Ajouté ou modifié récemment</span>':'')+'</div></summary>'+
+      '<div class="body">'+(r.resume?'<div><h4>Résumé (Yannick Vigneron Management)</h4><p>'+esc(r.resume)+'</p></div>':'')+
+      '<p class="muted">Résumé informatif : seule la lecture du texte officiel fait foi.'+(r.ajout?' · Ajouté ou modifié dans la liste le '+fr(r.ajout):'')+'</p></div></details>';
+  }
+  function renderRef(){
+    var rs=DATA.referentiel||[], q=$("rq").value.trim().toLowerCase(), th=$("r-theme").value, n1=$("r-n1").value;
+    var rows=rs.filter(function(r){
+      if(th&&r.theme!==th)return false; if(n1&&r.n1!==n1)return false;
+      if(q){var h=[r.intitule,r.reference,r.resume,r.n1,r.n2,r.type].join(" ").toLowerCase();if(h.indexOf(q)===-1)return false;}
+      return true;});
+    $("ref-list").innerHTML=rows.length?rows.map(refCard).join(""):'<div class="panel empty">Aucun texte ne correspond à ces filtres.</div>';
+    $("r-shown").textContent=rows.length+" texte"+(rows.length>1?"s":"")+" affiché"+(rows.length>1?"s":"");
+  }
   function showTab(name,push){
     if(TABS.indexOf(name)===-1)name="echeances";
     document.querySelectorAll("section.tab").forEach(function(sec){sec.hidden=sec.getAttribute("data-tab")!==name;});
@@ -341,6 +380,10 @@ p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
     fillSelect($("f-crit"),Object.keys(CRIT));
     fillSelect($("f-site"),SITES);
     kpis(ts); deadlines(ts); calendar(); journal(j.journal||[]); render();
+    var rs=j.referentiel||[]; $("n-ref").textContent=rs.length; $("ref-count").textContent=rs.length+" textes";
+    fillSelect($("r-theme"),RTHEME.filter(function(t){return rs.some(function(r){return r.theme===t;});}));
+    fillSelect($("r-n1"),uniq(rs.map(function(r){return r.n1;})));
+    renderRef();
     $("n-txt").textContent=ts.length; $("n-cal").textContent=(j.calendrier||[]).length;
     $("n-ech").textContent=$("deadlines").querySelectorAll("li:not(.empty)").length;
     goTo(location.hash);
@@ -349,6 +392,8 @@ p.wait{margin:0;font-size:13px;color:var(--muted);font-style:italic}
     $("list").innerHTML='<div class="err">Impossible de charger data/veille.json ('+esc(e.message)+').</div>';
   });
 
+  ["rq","r-theme","r-n1"].forEach(function(id){$(id).addEventListener("input",function(){if(DATA)renderRef();});});
+  $("r-reset").addEventListener("click",function(){["rq","r-theme","r-n1"].forEach(function(id){$(id).value="";});renderRef();});
   ["q","f-dom","f-app","f-crit","f-site"].forEach(function(id){$(id).addEventListener("input",function(){if(DATA)render();});});
   $("sort").addEventListener("click",function(){sortMode=sortMode==="prio"?"date":"prio";this.textContent="Trier : "+(sortMode==="prio"?"priorité":"plus récents");render();});
   $("toggle").addEventListener("click",function(){opened=!opened;this.textContent=opened?"Tout replier":"Tout déplier";document.querySelectorAll("details.t").forEach(function(x){x.open=opened;});});
